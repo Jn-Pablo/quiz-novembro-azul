@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Novembro Azul</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eaf3ff;--bg2:#cfe3ff;--card:#ffffffd9;--ink:#0b2a5b;--mute:#4c6794;--blue:#1763e6;--blue2:#4aa3ff;--ok:#0f9d6b;--okbg:#dcf7ec;--no:#d6455d;--nobg:#ffe6ea;--line:#b9d3fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a3f;--bg2:#0d2e6b;--card:#0e2552d9;--ink:#eaf2ff;--mute:#9db8e6;--blue:#4aa3ff;--blue2:#8cc4ff;--ok:#4be0ae;--okbg:#0c3a35;--no:#ff8da0;--nobg:#4a1f35;--line:#24457f}}
+:root[data-theme="dark"]{--bg:#071a3f;--bg2:#0d2e6b;--card:#0e2552d9;--ink:#eaf2ff;--mute:#9db8e6;--blue:#4aa3ff;--blue2:#8cc4ff;--ok:#4be0ae;--okbg:#0c3a35;--no:#ff8da0;--nobg:#4a1f35;--line:#24457f}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));background-color:var(--bg);overflow-x:hidden;position:relative}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+.o1{width:340px;height:340px;background:var(--blue2);top:-90px;right:-80px}
+.o2{width:280px;height:280px;background:var(--blue);bottom:-90px;left:-70px;opacity:.4}
+.dots{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(var(--line) 1.4px,transparent 1.6px);background-size:26px 26px;opacity:.6;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:28px 18px 40px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:99px}
+:root[data-theme="dark"] .pill{color:#06214f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill{color:#06214f}}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:28px;padding:28px 22px;box-shadow:0 24px 60px -28px var(--blue)}
+.stache{width:150px;height:auto;color:var(--blue);display:block;margin:0 auto 6px}
+h1,h2{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(38px,10vw,56px);font-weight:800;text-align:center;letter-spacing:-.02em;margin:14px 0 12px}
+h2{font-size:clamp(25px,6.4vw,32px);font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--mute);text-align:center;font-size:17px;line-height:1.5;margin:0 auto 24px;max-width:44ch}
+.center{text-align:center}
+.btn{font:700 17px Figtree,sans-serif;border:0;cursor:pointer;border-radius:18px;padding:16px 22px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.go{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;width:100%;box-shadow:0 12px 26px -10px var(--blue)}
+:root[data-theme="dark"] .go{color:#06214f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .go{color:#06214f}}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.count{font-weight:700;color:var(--mute);font-size:15px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .5s}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.opt{font:700 19px Figtree,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:18px;padding:18px 10px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--bg)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.opt.dim{opacity:.5}
+.fb{margin-top:20px;border-radius:20px;padding:16px 18px;line-height:1.5;font-size:16px;animation:pop .35s ease}
+.fb b{display:block;font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:20px;margin-bottom:4px}
+.fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}
+.fb.no{background:var(--nobg);border-left:6px solid var(--no)}
+.fb+.btn{margin-top:16px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.score{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;font-size:76px;text-align:center;color:var(--blue);line-height:1;margin:10px 0 4px}
+.score small{font-size:32px;color:var(--mute)}
+.hearts{display:flex;justify-content:center;gap:8px;font-size:28px;margin:10px 0 16px}
+.note{margin-top:20px;font-size:14px;color:var(--mute);text-align:center;line-height:1.5}
+.sec{background:transparent;color:var(--blue);border:2px solid var(--line);width:100%;margin-top:12px}
+.qr{margin-top:26px;padding-top:22px;border-top:2px dashed var(--line);display:flex;align-items:center;gap:16px;text-align:left}
+.qr svg{width:132px;height:132px;flex:none;border-radius:16px;border:3px solid #fff;box-shadow:0 10px 24px -12px var(--blue);shape-rendering:crispEdges;background:#fff}
+.qr p{margin:0;line-height:1.4;color:var(--mute);font-size:15px}
+.qr b{display:block;font-family:"Bricolage Grotesque",Figtree,sans-serif;font-size:20px;color:var(--ink);margin-bottom:4px}
+@media (max-width:420px){.qr{flex-direction:column;text-align:center}}
+
+.rank{list-style:none;margin:22px 0 0;padding:0;text-align:left}
+.rank h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0 0 10px;font-size:22px}
+.rank-row{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1.5px solid var(--line);margin-top:7px}
+.rank-pos{width:38px;text-align:center;font-weight:800;font-size:20px}
+.rank-who{flex:1;min-width:0}
+.rank-who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-who small{color:var(--mute)}
+.rank-pts{text-align:right;font-weight:800;white-space:nowrap}
+.rank-pts small{display:block;color:var(--mute);font-weight:500}
+.rank-actions{display:grid;gap:10px;margin-top:16px}
+.status{margin-top:14px;color:var(--mute);font-size:14px;line-height:1.5}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="dots"></div>
+<main><div id="app"></div></main>
+<script>
+const STACHE='<svg class="stache" viewBox="0 0 120 50" aria-hidden="true"><path fill="currentColor" d="M60 30C45 10 20 12 6 28c10-4 20-2 28 4 8 6 18 8 26 2 8 6 18 4 26-2 8-6 18-8 28-4C100 12 75 10 60 30Z"/></svg>';
+const SUPABASE_URL='https://ggvyycqbzqbuikghhnga.supabase.co';
+const SUPABASE_KEY='sb_publishable_fr-1-_gDA4g3ATypGa_svw_3eQc76JV';
+const Q=[
+{q:"Câncer de próstata sempre apresenta sintomas?",a:false,t:"Não é bem assim.",e:"Na fase inicial, a doença costuma ser silenciosa. Por isso o acompanhamento com o urologista é importante mesmo sem nenhum sintoma."},
+{q:"PSA alterado significa necessariamente câncer?",a:false,t:"Não necessariamente.",e:"O PSA também pode subir por hiperplasia benigna, prostatite, infecção urinária ou até após exercício intenso. Só o médico pode interpretar o resultado."},
+{q:"O histórico familiar aumenta o risco?",a:true,t:"Sim, aumenta.",e:"Ter pai ou irmão com câncer de próstata eleva o risco. Nesses casos, o acompanhamento costuma começar mais cedo, por volta dos 45 anos."},
+{q:"O câncer de próstata pode ser tratado?",a:true,t:"Sim, pode.",e:"Quando descoberto cedo, as chances de cura são muito altas. Existem cirurgia, radioterapia, hormonioterapia e outras opções."},
+{q:"Homem também precisa cuidar da saúde mental?",a:true,t:"Com certeza.",e:"Ansiedade, depressão e estresse afetam todos. Pedir ajuda e conversar sobre o que sente é um ato de coragem."},
+{q:"O toque retal diminui a masculinidade?",a:false,t:"Mito.",e:"O exame é rápido e não tem relação com masculinidade ou orientação sexual. É uma das formas de detectar a doença cedo e salvar vidas."}
+];
+let i=0,s=0,done=false;
+const app=document.getElementById('app');
+function start(){i=0;s=0;done=false;
+app.innerHTML=`<div class="card center"><div class="center"><span class="pill">💙 Novembro Azul</span></div>${STACHE.replace('class="stache"','class="stache" style="margin-top:22px"')}<h1>Você conhece a saúde do homem?</h1><p class="lead">São 6 perguntas rápidas sobre próstata e bem-estar. Acompanhe as perguntas na tela e responda pelo seu celular.</p><button class="btn go" id="go">Começar o quiz</button><div class="qr"><div id="qr-area" aria-label="QR code do quiz"><img src="qrcode-quiz.png" alt="QR Code para abrir o quiz" style="width:132px;height:132px;object-fit:contain;background:#fff;border:3px solid #fff;border-radius:16px"></div><p><b>Quer responder no celular?</b>Conecte-se à internet, aponte a câmera para o QR code e abra o quiz.</p></div><div class="rank-actions"><button class="btn sec" id="view-ranking">Ver resultado</button></div><p class="note">O ranking geral será exibido aqui quando a atividade for encerrada.</p></div>`;
+document.getElementById('go').onclick=show;
+document.getElementById('view-ranking').onclick=verRanking
+}
+async function verRanking(){
+  app.innerHTML=`<div class="card center"><span class="pill">💙 Novembro Azul</span>${STACHE}<h2>Carregando resultado...</h2><p class="status">Consultando as participações registradas.</p></div>`;
+  try{
+    const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/obter_ranking',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},
+      body:'{}',
+      cache:'no-store'
+    });
+    const dados=await r.json();
+    if(!r.ok)throw new Error(dados.message||dados.hint||r.status);
+    const card=document.createElement('div');card.className='card center';
+    card.innerHTML=`<span class="pill">💙 Novembro Azul</span>${STACHE}<h1>Resultado geral</h1>`;
+    const total=document.createElement('p');total.className='lead';total.textContent=dados.total+' participante(s) registrado(s).';card.appendChild(total);
+    const box=document.createElement('div');box.className='rank';
+    const h=document.createElement('h3');h.textContent='Top 10';box.appendChild(h);
+    if(!dados.top||dados.top.length===0){
+      const vazio=document.createElement('p');vazio.className='status';vazio.textContent='Ainda não há participações registradas.';box.appendChild(vazio);
+    }else{
+      dados.top.forEach((item)=>{
+        const linha=document.createElement('div');linha.className='rank-row';
+        const pos=document.createElement('div');pos.className='rank-pos';pos.textContent=['🥇','🥈','🥉'][item.pos-1]||item.pos+'º';
+        const quem=document.createElement('div');quem.className='rank-who';
+        const nome=document.createElement('b');nome.textContent=item.nome;quem.appendChild(nome);
+        if(item.setor){const setor=document.createElement('small');setor.textContent=item.setor;quem.appendChild(setor)}
+        const pontos=document.createElement('div');pontos.className='rank-pts';pontos.textContent=item.pontos+'/'+Q.length;
+        const tempo=document.createElement('small');tempo.textContent=(item.tempo_ms/1000).toFixed(1).replace('.',',')+' s';pontos.appendChild(tempo);
+        linha.append(pos,quem,pontos);box.appendChild(linha);
+      });
+    }
+    card.appendChild(box);
+    const voltar=document.createElement('button');voltar.className='btn sec';voltar.style.marginTop='20px';voltar.textContent='Voltar';voltar.onclick=start;card.appendChild(voltar);
+    app.innerHTML='';app.appendChild(card);
+  }catch(e){
+    app.innerHTML=`<div class="card center"><span class="pill">💙 Novembro Azul</span>${STACHE}<h2>Não foi possível carregar o resultado</h2><p class="status">Confira a conexão com o Supabase e se a função obter_ranking foi criada corretamente.</p><button class="btn sec" id="back">Voltar</button><button class="btn go" id="retry" style="margin-top:10px">Tentar novamente</button></div>`;
+    document.getElementById('back').onclick=start;
+    document.getElementById('retry').onclick=verRanking;
+  }
+}
+function show(){const d=Q[i];done=false;
+app.innerHTML=`<div class="card"><div class="top"><span class="pill">💙 Novembro Azul</span><span class="count">${i+1} de ${Q.length}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${d.q}</h2><button class="btn go" id="nx" style="margin-top:26px">${i===Q.length-1?'Finalizar':'Próxima pergunta'}</button></div>`;
+requestAnimationFrame(()=>{const b=app.querySelector('.bar i');b.style.width=(i/Q.length*100)+'%'});
+document.getElementById('nx').onclick=()=>{if(i===Q.length-1)end();else{i++;show()}}}
+function answer(btn){if(done)return;done=true;const d=Q[i];const v=btn.dataset.v==='true';const ok=v===d.a;if(ok)s++;
+app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const bv=b.dataset.v==='true';if(bv===d.a)b.classList.add('right');else if(b===btn)b.classList.add('wrong');else b.classList.add('dim')});
+const last=i===Q.length-1;
+document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Acertou! ':'Quase! '}${d.t}</b>${d.e}</div><button class="btn go" id="nx">${last?'Ver resultado':'Próxima pergunta'}</button>`;
+const n=document.getElementById('nx');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',behavior:'smooth'});
+n.onclick=()=>{if(last)end();else{i++;show()}}}
+function end(){app.innerHTML=`<div class="card center"><span class="pill">💙 Novembro Azul</span>${STACHE.replace('class="stache"','class="stache" style="margin-top:22px"')}<div class="hearts" aria-hidden="true">💙💙💙</div><h2>Obrigado por participar!</h2><p class="lead" style="margin-top:12px">Cuidar da saúde é coragem. Converse com um urologista, faça seus exames em dia e incentive os homens da sua vida a fazerem o mesmo.</p><button class="btn go" id="again">Voltar ao início</button></div>`;document.getElementById('again').onclick=start}
+function endOld(){const m=s===6?['Você está por dentro!','Parabéns, gabarito completo. Agora compartilhe o que sabe com os homens da sua vida.']:s>=4?['Quase lá!','Você sabe bastante. Vale revisar os pontos que errou e passar a informação adiante.']:['Vale se informar mais.','Muita gente tem essas dúvidas. Converse com um médico e ajude a espalhar informação de qualidade.'];
+app.innerHTML=`<div class="card center"><span class="pill">💙 Novembro Azul</span>${STACHE.replace('class="stache"','class="stache" style="margin-top:22px"')}<div class="score">${s}<small>/${Q.length}</small></div><div class="hearts" aria-hidden="true">${Array.from({length:Q.length},(_,k)=>k<s?'💙':'🤍').join('')}</div><h2>${m[0]}</h2><p class="lead" style="margin-top:12px">${m[1]}</p><button class="btn go" id="again">Jogar de novo</button><p class="note">Conteúdo informativo, que não substitui a consulta. Converse com um urologista sobre o seu caso e faça seus exames em dia.</p></div>`;
+document.getElementById('again').onclick=start}
+start();
+</script>
+</body>
+</html>

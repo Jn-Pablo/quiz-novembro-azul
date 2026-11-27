@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mito ou Verdade | Novembro Azul</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eaf3ff;--bg2:#cfe3ff;--card:#ffffffd9;--ink:#0b2a5b;--mute:#4c6794;--blue:#1763e6;--blue2:#4aa3ff;--line:#b9d3fb;--onblue:#fff;--me:#dcebff;--err:#d6455d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a3f;--bg2:#0d2e6b;--card:#0e2552d9;--ink:#eaf2ff;--mute:#9db8e6;--blue:#4aa3ff;--blue2:#8cc4ff;--line:#24457f;--onblue:#06214f;--me:#163a7a;--err:#ff8da0}}
+:root[data-theme="dark"]{--bg:#071a3f;--bg2:#0d2e6b;--card:#0e2552d9;--ink:#eaf2ff;--mute:#9db8e6;--blue:#4aa3ff;--blue2:#8cc4ff;--line:#24457f;--onblue:#06214f;--me:#163a7a;--err:#ff8da0}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));background-color:var(--bg);overflow-x:hidden;position:relative}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+.o1{width:340px;height:340px;background:var(--blue2);top:-90px;right:-80px}
+.o2{width:280px;height:280px;background:var(--blue);bottom:-90px;left:-70px;opacity:.4}
+.dots{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(var(--line) 1.4px,transparent 1.6px);background-size:26px 26px;opacity:.6;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+main{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:28px 18px 40px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:var(--onblue);font-weight:700;font-size:14px;padding:7px 14px;border-radius:99px}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:28px;padding:28px 22px;box-shadow:0 24px 60px -28px var(--blue)}
+.stache{width:130px;height:auto;color:var(--blue);display:block;margin:18px auto 6px}
+h1,h2{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,10vw,52px);font-weight:800;text-align:center;letter-spacing:-.02em;margin:12px 0}
+h2{font-size:clamp(25px,6.4vw,32px);font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--mute);text-align:center;font-size:17px;line-height:1.5;margin:0 auto 20px;max-width:44ch}
+.center{text-align:center}
+.btn{font:700 17px Figtree,sans-serif;border:0;cursor:pointer;border-radius:18px;padding:16px 22px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.go{background:linear-gradient(135deg,var(--blue),var(--blue2));color:var(--onblue);width:100%;box-shadow:0 12px 26px -10px var(--blue)}
+.fields{display:grid;gap:12px;text-align:left;margin-bottom:18px}
+.fields label{font-weight:700;font-size:14px;color:var(--mute)}
+.fields input{display:block;width:100%;margin-top:6px;font:500 17px Figtree,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:14px;padding:14px}
+.fields input.err{border-color:var(--err)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.count{font-weight:700;color:var(--mute);font-size:15px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .5s}
+.tag{font-weight:700;color:var(--mute);font-size:15px;margin:0 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.opt{font:800 20px "Bricolage Grotesque",Figtree,sans-serif;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:18px;padding:20px 10px;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.opt span{display:block;font-size:26px;margin-bottom:4px}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--bg)}
+.opt:disabled{cursor:default}
+.opt.sel{background:var(--blue);border-color:var(--blue);color:var(--onblue);transform:scale(1.03)}
+.opt.dim{opacity:.45}
+.score{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;font-size:68px;color:var(--blue);line-height:1;margin:8px 0 2px}
+.score small{font-size:30px;color:var(--mute)}
+.place{font-weight:700;color:var(--mute);margin:4px 0 18px}
+.rank{list-style:none;margin:6px 0 0;padding:0;text-align:left}
+.rank h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0 0 8px;font-size:20px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;border:1.5px solid transparent}
+.row+.row{margin-top:6px}
+.row.me{background:var(--me);border-color:var(--blue)}
+.row .pos{width:34px;text-align:center;font:800 20px "Bricolage Grotesque",Figtree,sans-serif}
+.row .who{flex:1;min-width:0}
+.row .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .who small{color:var(--mute)}
+.row .pts{font-weight:800;text-align:right;white-space:nowrap}
+.row .pts small{display:block;font-weight:500;color:var(--mute)}
+.gap{text-align:center;color:var(--mute);margin:4px 0}
+.note{margin-top:16px;font-size:14px;color:var(--mute);text-align:center;line-height:1.5}
+.msg{color:var(--err);font-weight:700;margin:0 0 14px}
+.tv main{max-width:860px}
+.tv .row{padding:16px 18px}
+.tv .row .pos{font-size:30px;width:50px}
+.tv .row .who b{font-size:24px}
+.tv .row .pts{font-size:24px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="dots"></div>
+<main><div id="app"></div></main>
+<script>
+const SUPABASE_URL='https://ggvyycqbzqbuikghhnga.supabase.co';
+const SUPABASE_KEY='sb_publishable_fr-1-_gDA4g3ATypGa_svw_3eQc76JV';
+const STACHE='<svg class="stache" viewBox="0 0 120 50" aria-hidden="true"><path fill="currentColor" d="M60 30C45 10 20 12 6 28c10-4 20-2 28 4 8 6 18 8 26 2 8 6 18 4 26-2 8-6 18-8 28-4C100 12 75 10 60 30Z"/></svg>';
+const Q=[
+"Câncer de próstata sempre apresenta sintomas.",
+"PSA alterado significa necessariamente câncer.",
+"O histórico familiar aumenta o risco de câncer de próstata.",
+"O câncer de próstata pode ser tratado.",
+"Homem também precisa cuidar da saúde mental.",
+"O toque retal diminui a masculinidade."
+];
+const app=document.getElementById('app');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let i=0,resp=[],t0=0,nome='',setor='',busy=false;
+
+function rankList(list,meId,titulo){
+  const box=el('div','rank');box.appendChild(el('h3','',titulo||'Top 10'));
+  if(!list.length){box.appendChild(el('p','note','Ninguém participou ainda. Seja o primeiro!'));return box}
+  list.forEach(r=>box.appendChild(row(r,r.id===meId)));
+  return box}
+function row(r,me){
+  const d=el('div','row'+(me?' me':''));
+  d.appendChild(el('div','pos',['🥇','🥈','🥉'][r.pos-1]||r.pos+'º'));
+  const w=el('div','who');w.appendChild(el('b','',r.nome));if(r.setor)w.appendChild(el('small','',r.setor));d.appendChild(w);
+  const p=el('div','pts',r.pontos+'/'+Q.length);p.appendChild(el('small','',(r.tempo_ms/1000).toFixed(1).replace('.',',')+' s'));d.appendChild(p);
+  return d}
+
+function start(){
+  i=0;resp=[];busy=false;
+  app.innerHTML=`<div class="card center"><span class="pill">💙 Novembro Azul</span>${STACHE}<h1>Mito ou verdade?</h1><p class="lead">Responda 6 perguntas. Sua pontuação será registrada para a divulgação do resultado geral ao final da atividade.</p><div class="fields"><label>Seu nome<input id="nome" maxlength="30" autocomplete="off" placeholder="Ex.: Maria"></label><label>Setor (opcional)<input id="setor" maxlength="30" autocomplete="off" placeholder="Ex.: Enfermagem"></label></div><button class="btn go" id="go">Começar</button><p class="note">Seu nome será exibido no resultado geral. Se preferir, use só o primeiro nome.</p></div>`;
+  const n=document.getElementById('nome');
+  document.getElementById('go').onclick=()=>{
+    nome=n.value.trim();setor=document.getElementById('setor').value.trim();
+    if(!nome){n.classList.add('err');n.focus();return}
+    t0=Date.now();show()}}
+
+function show(){
+  busy=false;
+  app.innerHTML=`<div class="card"><div class="top"><span class="pill">💙 Novembro Azul</span><span class="count">${i+1} de ${Q.length}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p class="tag">Mito ou verdade?</p><h2 id="q"></h2><div class="opts" role="group" aria-label="Respostas"><button class="opt" data-v="mito"><span aria-hidden="true">🚫</span>Mito</button><button class="opt" data-v="verdade"><span aria-hidden="true">✅</span>Verdade</button></div></div>`;
+  document.getElementById('q').textContent=Q[i];
+  requestAnimationFrame(()=>{app.querySelector('.bar i').style.width=(i/Q.length*100)+'%'});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b))}
+
+function pick(btn){
+  if(busy)return;busy=true;resp.push(btn.dataset.v);
+  app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.classList.add(b===btn?'sel':'dim')});
+  setTimeout(()=>{if(i===Q.length-1)send();else{i++;show()}},400)}
+
+async function send(){
+  app.innerHTML=`<div class="card center"><span class="pill">💙 Novembro Azul</span>${STACHE}<h2>Calculando sua pontuação...</h2></div>`;
+  try{
+    const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/registrar_participacao',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'apikey':SUPABASE_KEY,
+        'Authorization':'Bearer '+SUPABASE_KEY
+      },
+      body:JSON.stringify({
+        p_nome:nome,
+        p_setor:setor,
+        p_respostas:resp,
+        p_tempo_ms:Date.now()-t0
+      })
+    });
+    const dados=await r.json();
+    if(!r.ok)throw new Error(dados.message||dados.hint||r.status);
+    result(dados)
+  }catch(e){
+    app.innerHTML=`<div class="card center"><span class="pill">💙 Novembro Azul</span>${STACHE}<h2>Não foi possível registrar</h2><p class="lead" style="margin-top:12px">Verifique se você está conectado ao Wi-Fi do hospital e tente de novo.</p><button class="btn go" id="retry">Tentar de novo</button></div>`;
+    document.getElementById('retry').onclick=send}}
+
+function result(r){
+  const m=r.pontos===Q.length?'Gabarito completo!':r.pontos>=4?'Mandou bem!':'Valeu por participar!';
+  const card=el('div','card center');
+  card.innerHTML=`<span class="pill">💙 Novembro Azul</span>${STACHE}<div class="score">${r.pontos}<small>/${Q.length}</small></div><h2>${m}</h2>`;
+  card.appendChild(el('p','lead','Sua participação foi registrada. O resultado geral será apresentado na tela principal ao final da atividade.'));
+  const b=el('button','btn go','Finalizar');b.style.marginTop='20px';b.onclick=()=>{app.innerHTML='';start()};card.appendChild(b);
+  card.appendChild(el('p','note','Conteúdo informativo, que não substitui a consulta médica.'));
+  app.innerHTML='';app.appendChild(card)}
+
+start();
+</script>
+</body>
+</html>
